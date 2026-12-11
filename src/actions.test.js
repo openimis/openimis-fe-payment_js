@@ -164,12 +164,14 @@ describe("payment actions", () => {
       expect(sent).toContain('receivedAmount: "10"');
     });
 
-    it("addresses a deletion by a list of uuids and locks the row it was given", () => {
+    it("sends the row UUID in both the deletion and the mutation metadata", () => {
       const row = { uuid: "pay-1" };
       const result = actions.deletePayment(mm, row, "label");
 
       expect(query(result)).toContain('uuids: ["pay-1"]');
-      expect(row.clientMutationId).toBe(result.meta.clientMutationId);
+      expect(result.meta.paymentUuid).toBe("pay-1");
+      expect(query(result)).toContain(`clientMutationId: "${result.meta.clientMutationId}"`);
+      expect(row).toEqual({ uuid: "pay-1" });
     });
   });
 });

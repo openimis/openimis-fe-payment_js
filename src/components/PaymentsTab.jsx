@@ -1,6 +1,5 @@
 import React, { Component } from "react";
-import { Tab } from "@mui/material";
-import { PublishedComponent, formatMessage } from "@openimis/fe-core";
+import { PublishedComponent, formatMessage, Tab } from "@openimis/fe-core";
 import { PAYMENTS_TAB_VALUE } from "../constants";
 import PaymentSearcher from "./PaymentSearcher";
 
@@ -25,7 +24,7 @@ class PaymentsTabPanel extends Component {
         const { value, isTabsEnabled, additionalFilter } = this.props;
         return (
             <PublishedComponent
-                pubRef="policyHolder.TabPanel"
+                pubRef="core.TabPanel"
                 module="payment"
                 index={PAYMENTS_TAB_VALUE}
                 value={value}

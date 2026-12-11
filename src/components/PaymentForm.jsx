@@ -1,11 +1,10 @@
 import React, { Component, Fragment } from "react";
-import { injectIntl } from 'react-intl';
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { styled } from "@mui/material/styles";
 import {
     Helmet, formatMessageWithValues, withModulesManager, withHistory, historyPush,
-    GetIconComponent, Form, ProgressOrError, journalize, coreConfirm
+    GetIconComponent, Form, ProgressOrError, journalize, coreConfirm, injectIntl
 } from "@openimis/fe-core";
 import { RIGHT_PAYMENT } from "../constants";
 
@@ -75,9 +74,7 @@ class PaymentForm extends Component {
             this.setState((state, props) => ({
                 payment: { ...state.payment, clientMutationId: props.mutation.clientMutationId }
             }));
-        } else if (prevProps.confirmed !== this.props.confirmed && !!this.props.confirmed && !!this.state.confirmedAction) {
-            this.state.confirmedAction();
-        }
+    }
     }
 
     reload = () => {
@@ -104,14 +101,9 @@ class PaymentForm extends Component {
         this.setState({ payment, newPayment: false })
     }
 
-    onActionToConfirm = (title, message, confirmedAction) => {
-        this.setState(
-            { confirmedAction },
-            this.props.coreConfirm(
-                title,
-                message
-            )
-        )
+    onActionToConfirm = (title, message, onConfirm) => {
+        // The action goes with the question, so only this caller is answered (OP-3190).
+        this.props.coreConfirm(title, message, { onConfirm });
     }
 
     render() {
@@ -176,7 +168,6 @@ const mapStateToProps = (state, props) => ({
     submittingMutation: state.payment.submittingMutation,
     mutation: state.payment.mutation,
     payment: state.payment.payment,
-    confirmed: state.core.confirmed,
     state: state,
 })
 
