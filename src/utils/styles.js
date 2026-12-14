@@ -21,3 +21,4 @@ export const defaultHeadPanelStyles = (theme) => ({
 
 export const defaultDialogStyles = (theme) => ({
   item: theme.paper?.item ?? {},
+});
